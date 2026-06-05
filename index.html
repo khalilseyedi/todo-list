@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>لیست کارهای من</h1>
+    <p>منظم باشید و کارها را انجام دهید</p>
+    <section>
+        <!-- ورودی کاربر -->
+        <div class="container">
+            <input type="text" id="input" placeholder="چه کارهایی باید انجام شود؟">
+            <button id="btn">
+                اضافه کردن
+                 <i class="fa-solid fa-plus"></i>
+            </button>
+        </div>
+        <!-- آمار کارهای اضافه شده -->
+        <div class="title hidden">
+            <div class="title-details">
+                <p>مجموع: <span class="total">0</span></p>
+                <p>فعال: <span class="active">0</span></p>
+                <p>تکمیل شده: <span class="completed">0</span></p>
+            </div>
+            <button>پاک کردن تکمیل شد</button>
+        </div>
+        <!-- لیست آیتم هد -->
+        <div class="todoList"></div>
+
+        <div class="footer-list show">
+            <i class="fa-solid fa-file-pen"></i>
+            <p>هنوز هیچ کاری وجود ندارد. برای شروع یکی اضافه کنید!</p>
+        </div>
+    </section>
+    <p>برای علامت‌گذاری یک کار به عنوان تکمیل‌شده، روی آن کلیک کنید</p>
+<script src="js/index.js"></script>
+<script src="js/all.min.js"></script>
+</body>
+</html>

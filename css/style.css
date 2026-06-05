@@ -1,0 +1,172 @@
+@font-face {
+    font-family: 'vazir';
+    src: url("../fonts/Vazir.eot") format('eot'),
+    url("../fonts/Vazir.woff") format('woff'),
+    url("../fonts/Vazir.woff2") format('woff2'),
+    url("../fonts/Vazirmatn-Light.ttf") format('truetype');
+}
+* {
+    padding: 0;
+    margin: 0;
+    outline: none;
+}
+body {
+    font-family: vazir, serif;
+    direction: rtl;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background-color: #e7eeff;
+}
+h1{
+    color: blue;
+    margin-bottom: 10px;
+}
+p{
+    color: grey;
+    margin-bottom: 20px;
+}
+section {
+    width: 650px;
+    min-height: auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+
+}
+.container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row-reverse;
+    gap: 5px;
+}
+section .container input{
+    width: 75%;
+    border: 1px solid lightgray;
+    padding: 18px 10px;
+    border-radius: 10px;
+}
+section .container input[placeholder]{
+    color: gray;
+    font-size: 16px;
+    font-family: vazir, serif;
+}
+section .container button{
+    width: 20%;
+    padding: 20px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: #a196eb;
+    color: #fff;
+    font-family: vazir, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+section .container button .fa-plus{
+    margin-right: 5px;
+}
+section .footer-list{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 80px;
+    flex-direction: column;
+}
+section .todo:hover{
+    background-color: #f9fafb;
+}
+section .todo:hover .trash{
+    visibility: visible;
+    opacity: 1;
+}
+.footer-list.hidden{
+    display: none;
+}
+section .footer-list .fa-file-pen{
+    font-size: 50px;
+    margin-bottom: 20px;
+    color: rgb(177, 151, 252);
+}
+.title{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.title.hidden{
+    display: none;
+}
+.title.show{
+    display: block;
+}
+.title button{
+    border: none;
+    background-color: #fff;
+    color: crimson;
+    font-size: 14px;
+    font-family: vazir, serif;
+    display: none;
+}
+.title-details{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 30px;
+    margin-top: 40px;
+    border-bottom: 1px solid #f2f3f5;
+    transition: all 0.3s ease-in-out;
+}
+.total{
+    color: #000;
+}
+.active{
+    color: blue;
+}
+.completed{
+    color: green;
+}
+.todo{
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border: 1px solid #f2f3f5;
+    padding: 12px 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+    height: 40px;
+}
+.due{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+}
+.todo input{
+    width: 20px;
+    height: 20px;
+}
+.todo p{
+    height: 100%;
+    align-self: baseline;
+    margin-top: 8px;
+}
+.todo .trash{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: crimson;
+    text-align: left;
+    opacity: 0;
+    visibility: hidden;
+    cursor: pointer;
+}
+.done {
+    text-decoration: line-through;
+    color: gray;
+}
+
+
