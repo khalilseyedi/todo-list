@@ -7,15 +7,16 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>لیست کارهای من</h1>
+<div class="container-site">
+    <h2>لیست کارهای من</h2>
     <p>منظم باشید و کارها را انجام دهید</p>
     <section>
-        <!-- ورودی کاربر -->
+        <!-- افزودن کار -->
         <div class="container">
             <input type="text" id="input" placeholder="چه کارهایی باید انجام شود؟">
             <button id="btn">
-                اضافه کردن
-                 <i class="fa-solid fa-plus"></i>
+                افزودن
+                <i class="fa-solid fa-plus"></i>
             </button>
         </div>
         <!-- آمار کارهای اضافه شده -->
@@ -27,15 +28,17 @@
             </div>
             <button>پاک کردن تکمیل شد</button>
         </div>
-        <!-- لیست آیتم هد -->
+        <!-- لیست آیتم  -->
         <div class="todoList"></div>
 
         <div class="footer-list show">
-            <i class="fa-solid fa-file-pen"></i>
+            <img class="fileImg" src="image/writing.png" alt="">
             <p>هنوز هیچ کاری وجود ندارد. برای شروع یکی اضافه کنید!</p>
         </div>
     </section>
-    <p>برای علامت‌گذاری یک کار به عنوان تکمیل‌شده، روی آن کلیک کنید</p>
+    <p class="desc">برای علامت‌گذاری یک کار به عنوان تکمیل ‌شده، روی آن کلیک کنید</p>
+</div>
+
 <script src="js/index.js"></script>
 <script src="js/all.min.js"></script>
 </body>

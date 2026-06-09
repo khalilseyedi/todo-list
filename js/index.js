@@ -35,6 +35,7 @@ todoList.addEventListener('click', (e) => {
         updateTask()
 
 });
+// چک باکس
 todoList.addEventListener('change', (e) => {
     if (e.target.classList.contains('checkBox')) {
         const todo = e.target.closest('.todo');
@@ -83,6 +84,7 @@ function updateTask() {
         footerList.classList.add('show');
     }
 }
+// ذخیره تسک
 function saveTask() {
     localStorage.setItem('tasks', JSON.stringify(tasks));
 }

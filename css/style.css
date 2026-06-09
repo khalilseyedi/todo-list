@@ -9,18 +9,22 @@
     padding: 0;
     margin: 0;
     outline: none;
+    box-sizing: border-box;
 }
 body {
     font-family: vazir, serif;
     direction: rtl;
     height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
     background-color: #e7eeff;
+    padding: 0 20px;
 }
-h1{
+.container-site{
+    width: 100%;
+    max-width: 800px;
+    margin: 40px auto;
+    text-align: center;
+}
+h2{
     color: blue;
     margin-bottom: 10px;
 }
@@ -29,13 +33,14 @@ p{
     margin-bottom: 20px;
 }
 section {
-    width: 650px;
+    width: 100%;
+    max-width: 650px;
     min-height: auto;
-    padding: 20px;
+    padding: 20px 20px 40px 20px;
     background-color: #fff;
     border-radius: 15px;
     box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
-    margin-bottom: 20px;
+    margin: 0 auto;
 
 }
 .container{
@@ -43,13 +48,14 @@ section {
     align-items: center;
     justify-content: center;
     flex-direction: row-reverse;
-    gap: 5px;
+    gap: 8px;
 }
 section .container input{
-    width: 75%;
+    min-width: 0;
     border: 1px solid lightgray;
-    padding: 18px 10px;
+    padding: 12px 10px;
     border-radius: 10px;
+    flex: 1;
 }
 section .container input[placeholder]{
     color: gray;
@@ -57,8 +63,7 @@ section .container input[placeholder]{
     font-family: vazir, serif;
 }
 section .container button{
-    width: 20%;
-    padding: 20px 20px;
+    padding: 12px 16px;
     border: none;
     border-radius: 10px;
     background-color: #a196eb;
@@ -66,6 +71,11 @@ section .container button{
     font-family: vazir, sans-serif;
     font-size: 14px;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    white-space: nowrap;
 }
 section .container button .fa-plus{
     margin-right: 5px;
@@ -87,10 +97,9 @@ section .todo:hover .trash{
 .footer-list.hidden{
     display: none;
 }
-section .footer-list .fa-file-pen{
+section .footer-list img{
     font-size: 50px;
     margin-bottom: 20px;
-    color: rgb(177, 151, 252);
 }
 .title{
     display: flex;
@@ -132,6 +141,7 @@ section .footer-list .fa-file-pen{
 .todo{
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 10px;
     border: 1px solid #f2f3f5;
     padding: 12px 10px;
@@ -167,6 +177,9 @@ section .footer-list .fa-file-pen{
 .done {
     text-decoration: line-through;
     color: gray;
+}
+.desc {
+    margin-top: 20px;
 }
 
 
