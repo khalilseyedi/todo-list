@@ -11,29 +11,48 @@ let tasks = [];
 // اضافه کردن تسک
 addBtn.addEventListener('click', (e) => {
     const task = input.value;
-    if (!task){
-        return;
+    if (!task) return;
+    if (editIndex === null){
+        tasks.push({text: task, completed: false});
+    }else {
+        tasks[editIndex].text = task;
+        editIndex = null;
     }
-    tasks.push({text: task, completed: false});
-    renderTask(tasks [tasks.length -1], tasks.length -1)
     input.value = '';
+
+    todoList.innerHTML = '';
+    tasks.forEach((task, index) => {
+        renderTask(task, index);
+    })
     updateTask()
 });
 // پاک کردن
+let editIndex = null;
 todoList.addEventListener('click', (e) => {
     const trash = e.target.closest('.trash');
-    if (!trash) return
+    const edit = e.target.closest('.edit');
 
-        const todo = e.target.closest('.todo');
-        const dataIndex = Number(todo.dataset.index);
+    const todo = e.target.closest('.todo');
+    if (!todo) return
 
+    const dataIndex = Number(todo.dataset.index);
+    // delete
+    if (trash) {
         tasks.splice(dataIndex, 1);
+
         todoList.innerHTML = ""
         tasks.forEach((task, index) => {
             renderTask(task, index);
         })
         updateTask()
-
+        return;
+    }
+    // edit
+    if (edit){
+        input.value = tasks[dataIndex].text;
+        editIndex = dataIndex;
+        return;
+    }
 });
 // چک باکس
 todoList.addEventListener('change', (e) => {
@@ -48,6 +67,7 @@ todoList.addEventListener('change', (e) => {
         tasks.forEach((task, i) => renderTask(task, i));
     }
 })
+
 // نمایش تسک
 function renderTask(task, index) {
     let todoContent = `
@@ -56,13 +76,16 @@ function renderTask(task, index) {
                 <input type="checkbox" class="checkBox" ${task.completed ? "checked" : ""}>
                 <p class="${task.completed ? "done" : ""}">${task.text}</p>
             </div>
-            <div class="trash">
-                <i class="fa-solid fa-trash-can"></i>
+            <div class="group-change">
+                <i class="fa-regular fa-pen-to-square edit"></i>
+                <i class="fa-solid fa-trash-can trash"></i>
             </div>
+           
         </div>  
     `;
     todoList.insertAdjacentHTML("beforeend", todoContent);
 }
+
 // بروزرسانی تسک
 function updateTask() {
     saveTask()
@@ -70,13 +93,13 @@ function updateTask() {
     active.textContent = tasks.filter(t => !t.completed).length;
     completed.textContent = tasks.filter(t => t.completed).length;
 
-    if (tasks.length > 0){
+    if (tasks.length > 0) {
         title.classList.remove('hidden')
         title.classList.add('show')
 
         footerList.classList.remove('show');
         footerList.classList.add('hidden');
-    }else {
+    } else {
         title.classList.remove('show')
         title.classList.add('hidden')
 
@@ -84,10 +107,12 @@ function updateTask() {
         footerList.classList.add('show');
     }
 }
+
 // ذخیره تسک
 function saveTask() {
     localStorage.setItem('tasks', JSON.stringify(tasks));
 }
+
 //لود کردن تسک
 function loadTasks() {
     const savedTasks = localStorage.getItem('tasks');
@@ -102,4 +127,5 @@ function loadTasks() {
 
     updateTask();
 }
+
 loadTasks()

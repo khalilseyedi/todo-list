@@ -30,6 +30,8 @@ h2{
 }
 p{
     color: grey;
+}
+p.em{
     margin-bottom: 20px;
 }
 section {
@@ -90,10 +92,16 @@ section .footer-list{
 section .todo:hover{
     background-color: #f9fafb;
 }
-section .todo:hover .trash{
+.group-change {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+section .todo:hover .group-change .trash, section .todo:hover .group-change .edit{
     visibility: visible;
     opacity: 1;
 }
+
 .footer-list.hidden{
     display: none;
 }
@@ -162,13 +170,22 @@ section .footer-list img{
 .todo p{
     height: 100%;
     align-self: baseline;
-    margin-top: 8px;
 }
-.todo .trash{
+.todo .group-change .trash{
     display: flex;
     align-items: center;
     justify-content: center;
     color: crimson;
+    text-align: left;
+    opacity: 0;
+    visibility: hidden;
+    cursor: pointer;
+}
+.todo .group-change .edit{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: blue;
     text-align: left;
     opacity: 0;
     visibility: hidden;
