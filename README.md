@@ -25,6 +25,10 @@ A simple Todo List application built with HTML, CSS and JavaScript.
 3. Mark tasks as completed
 4. Delete tasks when finished
 
+## Live Demo
+
+[View Live Website](https://khalilseyedi.github.io/todo-list/)
+
 ## Author
 
 Khalil Seyedi
